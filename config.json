@@ -1,0 +1,21 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 9090
+  },
+  "logging": {
+    "agent_id": "agent-ubuntu-01",
+    "sources": ["auditd", "syslog", "auth", "bash_history"],
+    "send_interval": 30,
+    "batch_size": 100
+  },
+  "filtering": {
+    "exclude_event_types": ["PATH", "PROCTITLE", "CWD", "SYSCALL"],
+    "exclude_processes": [
+      "/usr/lib/systemd/systemd",
+      "/usr/bin/dockerd",
+      "/usr/sbin/cron"
+    ],
+    "min_severity": "low"
+  }
+}
